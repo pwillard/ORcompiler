@@ -1,0 +1,5 @@
+output
+--diagnostics
+.history
+__pycache__
+backup

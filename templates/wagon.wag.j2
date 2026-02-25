@@ -1,0 +1,44 @@
+SIMISA@@@@@@@@@@JINX0D0t______
+
+Wagon ( {{ name }}
+
+    # --- Geometry ---
+    Shape ( {{ shape_file }} )
+    Mass ( "{{ "%.2f"|format(mass_tonnes) }}t" )
+
+    # --- Physics ---
+    ORTSDavis_A ( {{ ORTSDavis_A }} )
+    ORTSDavis_B ( {{ ORTSDavis_B }} )
+    ORTSDavis_C ( {{ ORTSDavis_C }} )
+    ORTSDavisDragConstant ( {{ ORTSDavisDragConstant }} )
+    ORTSStandstillFriction ( {{ ORTSStandstillFriction }} )
+    ORTSMergeSpeed ( {{ ORTSMergeSpeed }} )
+
+    # --- Optional Load ---
+{% if load.loaded %}
+    ORTSFreightAnims (
+        FreightAnimStatic (
+            Shape ( {{ load.loaded.shape | basename }} )
+            Offset ( 0,0,0 )
+        )
+    )
+{% endif %}
+
+{% if includes %}
+    {# -----------------------------
+    System Includes
+    ------------------------------ #}
+    {% for inc in includes if inc.type == "system" %}
+        Include( "{{ inc.path }}" )
+    {% endfor %}
+
+    {# -----------------------------
+    Sound Include (last)
+    ------------------------------ #}
+    {% for inc in includes if inc.type == "sound" %}
+        Include( "{{ inc.path }}" )
+    {% endfor %}
+{% endif %}
+
+    Name ( "{{ display_name }}" )
+)

@@ -1,0 +1,43 @@
+
+creator: RSS
+sound_profile: auto
+
+reporting_marks: XTTX
+number: 150247
+class: TOFC-89-4-hitch
+
+dimensions:
+  width: 3m
+  height: 2m
+  length: 27.2m
+
+type: flatcar
+
+empty_mass: 130000lb
+
+prototype:
+  resistance:
+    method: coalstone_fcalc
+    max_speed: 70mph
+    drag_coefficient: 1.0
+    axle_count: 4
+    frontal_area_ft2: 95
+    bearing: roller
+
+systems:
+  coupler: aar_type_e
+  brakes: freight
+
+shape:
+  empty: "shapes/XTTX_150247.s"
+  loaded: "shapes/XTTX_150247_LD.s"
+
+load:
+  empty: ""
+  loaded:
+    shape: "loads/TRAILER_LOAD_LD.s"
+    weight: 45000lb
+
+variants:
+  - suffix: MT
+  - suffix: LD
