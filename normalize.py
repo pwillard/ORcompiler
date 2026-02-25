@@ -1,3 +1,5 @@
+# Normalize.py
+
 # ------------------------------------------------------------
 # UNIT POLICY
 # ------------------------------------------------------------
@@ -5,12 +7,9 @@
 # YAML inputs may be pounds.
 # Conversion happens ONLY during normalization.
 
+# normalize_config() guarantees all downstream keys exist.
+# build_variant must NEVER read raw YAML fields directly.
 
-
-"""
-normalize.py
-Canonical configuration normalization.
-"""
 
 from units import pounds_to_tonnes
 

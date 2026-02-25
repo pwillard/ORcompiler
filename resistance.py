@@ -3,6 +3,11 @@
 # Coalstone / FCalc style Davis resistance generator
 # Prototype-driven with optional overrides
 
+# INTERNAL UNIT POLICY
+# --------------------
+# mass_tonnes = metric tonnes everywhere outside physics
+# physics converts internally to US short tons
+
 from __future__ import annotations
 
 KG_PER_US_TON = 907.185
