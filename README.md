@@ -1,7 +1,7 @@
 
-#RSS Open Rails WAG Builder (Clean Baseline)
+# RSS Open Rails WAG Builder (Clean Baseline)
 
-##Why this tool?
+## Why this tool?
 
 Writing WAG files from scratch can be a hurdle for people who
 don't do it very often.  There are some good online references,
@@ -16,7 +16,7 @@ This tool is designed for creators who generate content with
 Blender and wish to move from the EXPORT step to OpenRails-Ready
 content with minimal effort.
 
-##Key Design:
+## Key Design:
 - YAML defines wagons
 - sound_profile controls sound include
 - `assets` folder is authoritative source of Shapes and textures
@@ -28,9 +28,13 @@ content with minimal effort.
 NOTE: You should move all processed YAML files to a backup folder. 
 
 Install:
-```Python 3.x
-pip install pyyaml jinja2```
+```
+Python 3.x
+pip install pyyaml jinja2
+```
 
 Run:
-```python wag_builder.py
-python wag_builder.py <TRAINSET_PATH>```
+```
+python wag_builder.py
+python wag_builder.py <TRAINSET_PATH>
+```
