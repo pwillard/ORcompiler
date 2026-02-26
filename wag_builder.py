@@ -13,7 +13,7 @@ from jinja2 import Environment,FileSystemLoader
 
 from naming import build_base_name,build_variant_name,build_display_name
 from units import pounds_to_tonnes
-from physics import compute_davis
+from physics import compute_davis,compute_derailment_inputs
 from sound_profiles import resolve_sound,resolve_auto_sound
 from asset_utils import copy_asset_once,copy_shape_textures
 from systems_profiles import resolve_system
@@ -23,6 +23,7 @@ from normalize import normalize_config
 from diagnostics import Diagnostics
 import traceback
 from shape_utils import resolve_body_shape
+from validator import validate_config
 
 
 
@@ -310,7 +311,13 @@ def build_variant(cfg, variant, DIAG):
     if davis:
         data.update(davis)
 
+    # -------------------------------------------------
+    # Derailment Geometry
+    # -------------------------------------------------
+    derailment = compute_derailment_inputs(cfg, DIAG)
 
+    if derailment:
+        data.update(derailment)
 
     # -------------------------------------------------
     # WRITE OUTPUT
@@ -332,6 +339,8 @@ def main():
             #cfg = yaml.safe_load(open(path).read())
             #cfg = normalize_config(cfg)
             cfg = normalize_config(cfg, DIAG)
+
+            validate_config(cfg, DIAG)
 
 
             for v in cfg.get("variants", [{}]):

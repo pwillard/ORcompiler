@@ -2,11 +2,11 @@ SIMISA@@@@@@@@@@JINX0D0t______
 
 Wagon ( {{ name }}
 
-    # --- Geometry ---
+    Comment ( --- Geometry --- )
     Shape ( {{ shape_file }} )
     Mass ( "{{ "%.2f"|format(mass_tonnes) }}t" )
 
-    # --- Physics ---
+    Comment ( --- Physics --- )
     ORTSDavis_A ( {{ ORTSDavis_A }} )
     ORTSDavis_B ( {{ ORTSDavis_B }} )
     ORTSDavis_C ( {{ ORTSDavis_C }} )
@@ -14,7 +14,24 @@ Wagon ( {{ name }}
     ORTSStandstillFriction ( {{ ORTSStandstillFriction }} )
     ORTSMergeSpeed ( {{ ORTSMergeSpeed }} )
 
-    # --- Optional Load ---
+    {% if ORTSLengthBogieCentre %}
+        # --- Derailment Geometry ---
+        ORTSLengthBogieCentre ( {{ ORTSLengthBogieCentre }}m )
+    {% endif %}
+
+    {% if ORTSLengthCarBody %}
+        ORTSLengthCarBody ( {{ ORTSLengthCarBody }}m )
+    {% endif %}
+
+    {% if ORTSLengthCouplerFace %}
+        ORTSLengthCouplerFace ( {{ ORTSLengthCouplerFace }}m )
+    {% endif %}
+
+    {% if ORTSNumberAxles %}
+        ORTSNumberAxles ( {{ ORTSNumberAxles }} )
+    {% endif %}
+
+    Comment ( --- Optional Load --- )
 {% if load.loaded %}
     ORTSFreightAnims (
         FreightAnimStatic (
@@ -23,7 +40,6 @@ Wagon ( {{ name }}
         )
     )
 {% endif %}
-
 {% if includes %}
     {# -----------------------------
     System Includes

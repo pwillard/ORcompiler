@@ -11,6 +11,7 @@ dimensions:
   height: 2m
   length: 27.2m
 
+
 type: flatcar
 
 empty_mass: 130000lb
@@ -23,6 +24,11 @@ prototype:
     axle_count: 4
     frontal_area_ft2: 95
     bearing: roller
+  derailment:
+    bogie_centres_m: 18.9
+    car_body_length_m: 27.1
+    coupler_face_length_m: 28.0
+    axles: 4
 
 systems:
   coupler: aar_type_e
